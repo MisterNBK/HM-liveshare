@@ -29,6 +29,14 @@ namespace ServidorSinalizacao.Hubs
         public string Texto { get; init; } = string.Empty;
         public DateTimeOffset EnviadaEm { get; init; }
         public RespostaChat? Resposta { get; init; }
+        public IReadOnlyList<MencaoChat> Mencoes { get; init; } = Array.Empty<MencaoChat>();
+        public bool MencionaTodos { get; init; }
+    }
+
+    public sealed class MencaoChat
+    {
+        public string IdConexao { get; init; } = string.Empty;
+        public string Nome { get; init; } = string.Empty;
     }
 
     public sealed class RespostaChat
@@ -136,7 +144,7 @@ namespace ServidorSinalizacao.Hubs
             }
         }
 
-        public async Task<bool> EnviarMensagemChat(string? texto, string? idResposta)
+        public async Task<bool> EnviarMensagemChat(string? texto, string? idResposta, List<string>? idsMencionados = null, bool mencionarTodos = false)
         {
             if (string.IsNullOrWhiteSpace(texto))
                 return false;
@@ -152,6 +160,19 @@ namespace ServidorSinalizacao.Hubs
             var limite = _limitesMensagensChat.GetOrAdd(Context.ConnectionId, _ => new LimiteMensagensChat());
             if (!limite.PermitirEnvio(agora))
                 return false;
+
+            // O cliente envia apenas os IDs escolhidos. O servidor confere nome,
+            // participação na sala e presença literal do marcador no texto.
+            var mencoesValidadas = new List<MencaoChat>();
+            foreach (var id in (idsMencionados ?? new List<string>()).Where(x => !string.IsNullOrEmpty(x)).Distinct().Take(20))
+            {
+                if (sala.Participantes.TryGetValue(id, out var nomeMencionado) &&
+                    ContemMarcacao(textoNormalizado, nomeMencionado))
+                    mencoesValidadas.Add(new MencaoChat { IdConexao = id, Nome = nomeMencionado });
+            }
+            var mencionaTodosValidado = mencionarTodos &&
+                sala.IdConexaoAnfitriao == Context.ConnectionId &&
+                ContemMarcacao(textoNormalizado, "everyone");
 
             RespostaChat? resposta = null;
             MensagemChat mensagem;
@@ -180,7 +201,9 @@ namespace ServidorSinalizacao.Hubs
                     EhAnfitriao = sala.IdConexaoAnfitriao == Context.ConnectionId,
                     Texto = textoNormalizado,
                     EnviadaEm = agora,
-                    Resposta = resposta
+                    Resposta = resposta,
+                    Mencoes = mencoesValidadas,
+                    MencionaTodos = mencionaTodosValidado
                 };
                 sala.MensagensChat.Add(mensagem);
                 if (sala.MensagensChat.Count > 100)
@@ -305,6 +328,21 @@ namespace ServidorSinalizacao.Hubs
 
             await Clients.All.SendAsync("SalaDestruida", salaRemovida.Id);
             await Clients.All.SendAsync("AtualizarSalas", _salas.Values.ToList());
+        }
+
+        private static bool ContemMarcacao(string texto, string nome)
+        {
+            var marcador = "@" + nome;
+            var inicio = 0;
+            while ((inicio = texto.IndexOf(marcador, inicio, StringComparison.OrdinalIgnoreCase)) >= 0)
+            {
+                var fim = inicio + marcador.Length;
+                var antes = inicio == 0 || (!char.IsLetterOrDigit(texto[inicio - 1]) && texto[inicio - 1] != '_');
+                var depois = fim == texto.Length || (!char.IsLetterOrDigit(texto[fim]) && texto[fim] != '_');
+                if (antes && depois) return true;
+                inicio = fim;
+            }
+            return false;
         }
 
         private static string NormalizarNome(string? nomeExibicao)
