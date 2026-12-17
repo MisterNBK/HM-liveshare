@@ -173,6 +173,7 @@ async function transmitirTela() {
         if (!idSalaAtual) throw new Error('Não foi possível criar a sala.');
         idSalaEntrada = idSalaAtual;
         atualizarPainelDireito();
+        await inicializarChatSala();
         definirStatus(`Transmitindo: ${nomeDaSala}`);
         renderizarParticipantes();
         transmissaoTela.getVideoTracks()[0].addEventListener('ended', pararTransmissao, { once: true });
@@ -214,6 +215,7 @@ async function entrarNaSala(idSala, botao, nome) {
 
         idSalaEntrada = idSala;
         atualizarPainelDireito();
+        await inicializarChatSala();
         if (botaoSairSala) botaoSairSala.style.display = 'inline-block';
         renderizarParticipantes();
         clearTimeout(tempoLimiteEntrada);
@@ -258,6 +260,7 @@ async function sairDaSala(notificarServidor = true) {
     participantesAtuais = [];
     transmissaoRecebida = false;
     atualizarPainelDireito();
+    limparChatSala();
     video.srcObject = null;
     if (palcoVazio) palcoVazio.style.display = 'flex';
     if (tituloSala) tituloSala.textContent = 'Lobby de transmissão';
@@ -300,6 +303,7 @@ async function pararTransmissao() {
     idSalaAtual = null;
     participantesAtuais = [];
     atualizarPainelDireito();
+    limparChatSala();
     video.srcObject = null;
     botaoMicrofone.disabled = true;
     botaoMicrofone.setAttribute('aria-pressed', 'false');
