@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e5f9fa" />
+    <title>Miku Lover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=2" />
+    
+    
+  </head>
+  <body> 
+ 
+    <header class="main-topbar">
+      <a class="brand" href="./" aria-label="Miku Lover, início">♪ <span>Miku<span class="pink">Lover</span><small>♡</small></span></a>
+      <div class="room-info">
+        <div>
+          <div class="sala-nome" id="tituloSala">Sala de transmissão</div>
+          <div class="sala-status" id="salaStatus" role="status">Conectando ao servidor...</div> 
+        </div>
+        <span class="sala-dinst" id="salaDinst">Lobby</span>
+      </div>
+<!-- lembrar de subir a nova versao no git --> 
+      <div class="centralicao-controles">
+        <div class="controle-geral">
+          <button class="ctrl-btn danger" id="botaoMicrofone" type="button" aria-pressed="false" title="Ativar microfone" disabled>🎙️</button>
+          <button class="ctrl-btn teal" id="botaoOuvir" type="button" aria-pressed="false" title="Ativar áudio">🔇</button>
+        </div>
+        <label class="volume-controls" for="controleVolume">
+          <span>Volume</span>
+          <input id="controleVolume" type="range" min="0" max="100" value="80" aria-label="Volume da transmissão" />
+        </label>
+        <div class="ctrl-group">
+          <button class="ctrl-btn danger" id="botaoParar" type="button" style="display:none;">Encerrar transmissão</button>
+          <button class="btn-action" id="botaoSairSala" type="button" style="display:none;">Sair da sala</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-action" id="botaoCompartilharSala" type="button">🔗 Compartilhar sala</button>
+      </div>
+    </header>
+
+       
+    <div class="app-layout">
+      
+      <aside class="sidebar-left">
+        <div>
+          <div class="panel-head">
+            <span>♡ Participantes</span>
+            <span class="count-tag" id="quantidadeUsuarios">0</span>
+          </div>
+          <div class="participant-list" id="listaParticipantes" aria-live="polite">
+            <div style="color: var(--text-muted); font-style: italic;">Conectando...</div>
+          </div>
+        </div>
+
+        <div class="miku-illustration">
+          <img class="miku-silhouette" src="assets/miku-chibi.webp" alt="Miku chibi" />
+          <div style="color: var(--miku-teal); font-weight: 700; font-size: 11px;">HATSUNE MIKU</div>
+          <div style="color: var(--text-muted); font-size: 10px;">A voz do futuro</div>
+        </div>
+      </aside>
+
+      <main class="stage-area">
+        <div class="video-viewport">
+          <video id="video" autoplay playsinline controls muted></video>
+          
+          <div class="empty-stage-box" id="palcoVazio">
+            <div class="hero-art" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow">✦ SEU PALCO VIRTUAL</span><h1>Compartilhe sua tela<br>com <em>Hatsune Miku!</em></h1><p>Convide seus amigos e divirta-se juntos. ♫</p>
+            <div class="stage-title">Comece a transmistir agora mesmo</div>
+            
+            <input type="text" id="nomeSala" class="room-input" placeholder="Digite o nome da sua sala..." maxlength="60" />
+            
+            <div class="btn-group">
+              <button class="btn-miku-action" id="botaoIniciar"> 
+                <span>📺</span> Começar transmissão
+              </button>
+            </div>
+            </div>
+          </div>
+        </div>
+     
+      </main>
+
+      <aside class="sidebar-right" aria-label="Salas e chat">
+        <section class="painel-salas" id="painelSalasDireita" aria-labelledby="tituloListaSalas">
+          <div class="chat-header">
+            <span id="tituloListaSalas">✦ Salas ao vivo</span>
+            <span aria-hidden="true">♫</span>
+          </div>
+          <ul id="listaSalas" aria-live="polite">
+            <li id="semSalas">Nenhuma transmissão ativa no momento.</li>
+          </ul>
+        </section>
+
+        <div class="nav-tabs" id="navegacaoChat" hidden>
+          <button class="tab-item active">Chat</button>
+          <button class="tab-item">Pessoas</button>
+          <button class="tab-item">Config</button>
+        </div>
+
+        <div class="chat-box" id="painelChat" hidden>
+          <div class="chat-header">
+            <span>♫ Chat da sala</span>
+            <span>🔔</span>
+          </div>
+          <div class="chat-messages" id="mensagensChat">
+            <p class="chat-empty">Nenhuma mensagem ainda.</p>
+          </div>
+          <div class="chat-input-bar">
+            <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;">+</button>
+            <input id="entradaChat" type="text" placeholder="Digite uma mensagem..." class="chat-input" maxlength="500" aria-label="Digite uma mensagem" />
+            <button style="background:none; border:none; color:var(--text-muted); font-size:10px; cursor:pointer;">GIF</button>
+            <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;">🙂</button>
+            <button id="botaoEnviarChat" type="button" aria-label="Enviar mensagem" title="Enviar mensagem" style="background:none; border:none; color:var(--miku-teal); cursor:pointer;">➤</button>
+          </div>
+        </div>
+
+        <div class="right-footer">
+          <button class="btn-main-account" id="botaoConta" type="button">➔ Criar conta ou entrar</button>
+        </div>
+      </aside>
+
+    </div>
+
+    <dialog class="account-dialog" id="dialogoConta" aria-labelledby="tituloConta">
+      <form id="formularioConta">
+        <h2 id="tituloConta">Perfil local</h2>
+        <p>Seu perfil é salvo neste navegador.</p>
+        <label for="nomePerfil">Nome de exibição</label>
+        <input id="nomePerfil" name="name" maxlength="32" autocomplete="name" required />
+        <label for="emailPerfil">E-mail</label>
+        <input id="emailPerfil" name="email" type="email" autocomplete="email" required />
+        <p id="mensagemConta" role="status"></p>
+        <div class="dialog-actions">
+          <button id="botaoSalvarPerfil" type="submit">Criar / salvar perfil</button>
+          <button id="botaoEntrarPerfil" type="button">Entrar neste navegador</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/signaling.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>

@@ -1,0 +1,759 @@
+
+      :root {
+        --bg-main: #07111a;
+        --bg-panel: #0d1924;
+        --bg-card: #132230;
+        --bg-input: #09131d;
+        --miku-teal: #39c5bb;
+        --miku-cyan: #00f0ff;
+        --miku-pink: #e5007d;
+        --text-bright: #f0f6fc;
+        --text-muted: #8b9eb0;
+        --border: #1a2c3d;
+        --btn-green: #00c853;
+        --btn-blue: #2563eb;
+        --btn-red: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-bright);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Bar de Alerta Superior */
+      .top-announcement {
+        background: linear-gradient(90deg, #02382c 0%, #065e4b 100%);
+        color: #a3f7df;
+        padding: 6px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        border-bottom: 1px solid var(--miku-teal);
+      }
+
+      .btn-insta {
+        background: #0d4a3b;
+        border: 1px solid var(--miku-teal);
+        color: #fff;
+        padding: 2px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .sub-announcement {
+        background: #09141f;
+        color: var(--text-muted);
+        padding: 5px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .app-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .btn-sub {
+        background: #142433;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 3px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .btn-sub.cyan {
+        color: var(--miku-teal);
+        border-color: rgba(57, 197, 187, 0.3);
+      }
+
+      /* Main Topbar */
+      .main-topbar {
+        background: #09131d;
+        height: 52px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .room-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .room-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .room-badge {
+        background: #142534;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      .private-tag {
+        background: var(--miku-pink);
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .center-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ctrl-group {
+        display: flex;
+        background: #101e2b;
+        border-radius: 6px;
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .ctrl-btn {
+        background: transparent;
+        border: none;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .ctrl-btn.danger { background: var(--btn-red); }
+      .ctrl-btn.teal { background: #0c333e; color: var(--miku-teal); }
+      .ctrl-btn.beta { background: #00875a; color: white; font-weight: 700; font-size: 11px; }
+      .ctrl-btn.beta-cyan { background: #005c6e; color: #fff; box-shadow: 0 0 8px rgba(57, 197, 187, 0.3); }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-action {
+        background: #142534;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .btn-pro {
+        background: var(--btn-blue);
+        color: #fff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 700;
+      }
+
+       .app-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr 300px;
+        flex: 1;
+        overflow: hidden;
+        
+        width: 100%;
+        max-width: 1600px; 
+        margin: 0 auto;
+      }
+   
+      .sidebar-left {
+        background: var(--bg-panel);
+        border-right: 1px solid var(--border);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-muted);
+        font-weight: 700;
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+
+      .count-tag {
+        background: #132636;
+        color: var(--miku-teal);
+        padding: 1px 6px;
+        border-radius: 8px;
+      }
+
+      .user-card {
+        background: var(--bg-card);
+        border-left: 3px solid var(--miku-teal);
+        padding: 8px 10px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar-miku {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--miku-teal), var(--miku-pink));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #000;
+        font-size: 11px;
+        position: relative;
+      }
+
+      .avatar-badge {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: var(--miku-pink);
+        color: #fff;
+        font-size: 7px;
+        padding: 1px 3px;
+        border-radius: 2px;
+      }
+
+      .user-info { flex: 1; }
+      .user-name { font-weight: 700; color: #fff; }
+      .user-sub { color: var(--text-muted); font-size: 10px; }
+
+      .miku-illustration {
+        text-align: center;
+        padding: 16px;
+        background: rgba(57, 197, 187, 0.05);
+        border: 1px dashed rgba(57, 197, 187, 0.3);
+        border-radius: 8px;
+      }
+
+      .miku-silhouette {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 8px;
+      }
+
+     .stage-area {
+        padding: 16px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+        width: 100%;
+      }
+
+      .video-viewport {
+       
+        width: 100%;
+        max-width: 900px; 
+        aspect-ratio: 16 / 9;
+        background: #03080d;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .stage-area > div:last-child {
+          width: 100%;
+          max-width: 900px;
+      }
+
+      #video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .empty-stage-box {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 20px;
+      }
+
+      .miku-stage-icon {
+        width: 90px;
+        height: 90px;
+        filter: drop-shadow(0 0 12px var(--miku-teal));
+      }
+
+      .stage-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-bright);
+      }
+
+      .room-input {
+        background: var(--bg-input);
+        border: 1px solid var(--miku-teal);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        width: 280px;
+        text-align: center;
+        outline: none;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-miku-action {
+        background: var(--miku-teal);
+        color: #04111a;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-miku-beta {
+        background: #0e5241;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      /* Card de Anúncio / Destaque */
+      .promo-box {
+        background: var(--bg-card);
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .promo-top-tag {
+        display: inline-block;
+        background: #0a3328;
+        color: var(--miku-teal);
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-bottom: 10px;
+      }
+
+      .promo-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 16px;
+      }
+
+      .promo-art {
+        background: linear-gradient(135deg, #09222b, #190924);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        border: 1px solid rgba(229, 0, 125, 0.3);
+      }
+
+      .promo-btn-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .btn-contact {
+        background: var(--btn-blue);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-reward {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* Sidebar Direita (Chat) */
+      .sidebar-right {
+        background: var(--bg-panel);
+        border-left: 1px solid var(--border);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: #08121b;
+        padding: 4px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+
+      .tab-item {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        padding: 8px 2px;
+        border-radius: 4px;
+        font-size: 10px;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .tab-item.active {
+        background: #132535;
+        color: var(--miku-teal);
+        font-weight: 700;
+      }
+
+      .chat-box {
+        flex: 1;
+        background: #08121b;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .chat-header {
+        padding: 10px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+
+      .chat-messages {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 10px;
+        color: var(--text-muted);
+        overflow-y: auto;
+      }
+
+      .chat-message {
+        color: var(--text-bright);
+        font-style: normal;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .chat-message time {
+        color: var(--text-muted);
+        font-size: 10px;
+        margin-right: 6px;
+      }
+
+      .chat-empty {
+        margin: auto;
+        font-style: italic;
+      }
+
+      .chat-input-bar {
+        background: #0d1a26;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-top: 1px solid var(--border);
+      }
+
+      .chat-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #fff;
+        outline: none;
+        font-size: 12px;
+      }
+
+      .right-footer {
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .rec-info-box {
+        background: #092c36;
+        border: 1px solid var(--miku-teal);
+        color: #a4f3ec;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 11px;
+      }
+
+      .bottom-btns {
+        display: flex;
+        gap: 6px;
+      }
+
+      .btn-feature {
+        flex: 1;
+        background: #11202e;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .blue-pill {
+        background: #1d4ed8;
+        color: #fff;
+        font-size: 8px;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+
+      .btn-main-account {
+        background: #fff;
+        color: #000;
+        border: none;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .room-status {
+        color: var(--text-muted);
+        font-size: 10px;
+        margin-top: 3px;
+      }
+
+      .participant-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+
+      .participant-card {
+        background: var(--bg-card);
+        border-left: 3px solid var(--miku-teal);
+        padding: 8px 10px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .participant-card .avatar-miku {
+        flex: 0 0 32px;
+      }
+
+      .participant-card .user-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .volume-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-muted);
+      }
+
+      #volumeControl {
+        width: 88px;
+        accent-color: var(--miku-teal);
+      }
+
+      .account-dialog {
+        width: min(420px, calc(100vw - 32px));
+        margin: auto;
+        padding: 24px;
+        color: var(--text-bright);
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      .account-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.72);
+      }
+
+      .account-dialog h2 {
+        margin-bottom: 8px;
+      }
+
+      .account-dialog p {
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .account-dialog label {
+        display: block;
+        margin: 12px 0 5px;
+        color: var(--text-muted);
+      }
+
+      .account-dialog input {
+        width: 100%;
+        padding: 10px;
+        color: var(--text-bright);
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      .account-dialog .dialog-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .account-dialog .dialog-actions button {
+        flex: 1;
+        padding: 10px;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      #saveProfileBtn {
+        background: var(--miku-teal);
+        color: #04111a;
+      }
+
+      #loginProfileBtn {
+        background: #142534;
+        color: var(--text-bright);
+      }
+
+      #accountMessage {
+        min-height: 16px;
+        margin: 10px 0 0;
+        color: #fca5a5;
+        font-size: 11px;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          height: auto;
+          min-height: 100vh;
+          overflow: auto;
+        }
+
+        .main-topbar {
+          height: auto;
+          min-height: 52px;
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px;
+        }
+
+        .app-layout {
+          grid-template-columns: 1fr;
+          overflow: visible;
+        }
+
+        .sidebar-left,
+        .sidebar-right {
+          border: 0;
+        }
+
+        .sidebar-left {
+          gap: 16px;
+        }
+
+        .miku-illustration {
+          display: none;
+        }
+
+        .stage-area {
+          overflow: visible;
+        }
+
+        .sidebar-right {
+          min-height: 420px;
+        }
+      }
+   
+/* Miku Lover — pastel kawaii */
+:root{--bg-main:#e9f9fa;--bg-panel:#fff;--bg-card:#f0fbfc;--bg-input:#fff;--miku-teal:#087e8b;--miku-cyan:#48cbd5;--miku-pink:#d93680;--text-bright:#263454;--text-muted:#65728b;--border:#d4edf0;--btn-red:#d93680}
+body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 8% 10%,#d0f5f5,transparent 40%),radial-gradient(circle at 90% 75%,#ffd9ed,transparent 48%),#f4f8ff;font-size:14px;height:100dvh;padding:14px;gap:14px}
+button,input{font:inherit}button{transition:transform .18s,background .18s,box-shadow .18s}button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 4px 12px #43b9c52b}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #e779b2;outline-offset:3px}
+.main-topbar{height:auto;min-height:76px;flex-wrap:wrap;gap:12px;background:#ffffffed;border:1px solid #b6e8ed;border-radius:24px;padding:12px 18px;box-shadow:0 5px 24px #65b8c21a}.brand{display:flex;align-items:center;gap:8px;font-size:25px;font-weight:900;color:#087e8b;text-decoration:none;line-height:1}.brand small{display:block;font-size:9px;letter-spacing:2px;margin-top:5px}.pink{color:#d93680}.sala-nome{font-weight:900;max-width:220px;overflow-wrap:anywhere}.sala-status{font-size:11px;color:var(--text-muted);max-width:240px;overflow-wrap:anywhere}.sala-dinst,.count-tag{background:#e2f7f7;color:#087e8b;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}.centralicao-controles,.controle-geral{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ctrl-group{background:transparent}.ctrl-btn,.btn-action{border-radius:14px;background:#e4f8fa;color:#087e8b;padding:9px 13px;font-weight:800}.ctrl-btn.danger{background:#ffe2ef;color:#a91e61}.ctrl-btn.teal{background:#dff6f5;color:#087e8b}#controleVolume{width:85px;accent-color:#d93680}
+.app-layout{grid-template-columns:minmax(170px,210px) minmax(0,1fr) minmax(245px,290px);gap:14px;min-height:0;max-width:1800px}.sidebar-left,.sidebar-right{background:#ffffffeb;border:1px solid #d0eaef;border-radius:24px;padding:16px;min-width:0;min-height:0;box-shadow:0 6px 24px #688da411}.panel-head{font-size:15px;color:#087e8b;align-items:center}.participant-card{border-radius:14px;border:1px solid #d4edf0;background:#f1fbfc}.user-name{color:var(--text-bright)}.user-info{min-width:0}.avatar-miku{background:linear-gradient(135deg,#b5f0ef,#ffc4e1);color:#28566b}.miku-illustration{background:linear-gradient(145deg,#e3fafa,#fff0f7);border:1px dashed #9adce1;border-radius:20px}.miku-silhouette{width:100%;height:auto;border-radius:14px;display:block}.stage-area{padding:0;min-width:0;gap:14px}.video-viewport{max-width:none;aspect-ratio:16/9;border:1px solid #a9e0e6;border-radius:25px;background:#172337;box-shadow:0 8px 24px #559da52b;flex-shrink:0}.empty-stage-box{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;text-align:left;padding:clamp(16px,3vw,40px);background:linear-gradient(120deg,#e1f9fa,#fff0f8);overflow:hidden;isolation:isolate}.hero-art{position:absolute;inset:0 0 0 42%;background:url('assets/miku-hero.webp') center/cover no-repeat;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 25%)}.hero-copy{width:58%;position:relative}.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#087e8b}.hero-copy h1{font-size:clamp(21px,2.6vw,43px);line-height:1.08;font-weight:900;color:#087e8b;margin:10px 0;text-shadow:0 2px white}.hero-copy em{font-style:normal;color:#d93680}.hero-copy p{font-size:13px;margin-bottom:12px}.stage-title{font-size:12px;color:#52647e;margin-bottom:8px}.room-input{width:100%;max-width:300px;color:var(--text-bright);text-align:left;border:1px solid #a8dce2;border-radius:14px;padding:11px 13px;margin-bottom:10px}.btn-miku-action{background:linear-gradient(110deg,#d93680,#e84b98);color:white;border-radius:30px;padding:12px 19px;box-shadow:0 4px 0 #b92c72;font-weight:900}.stage-area>div:last-child{max-width:none;background:#ffffffed;border:1px solid var(--border);border-radius:22px;padding:18px}.stage-area h3{font-size:17px!important}#listaSalas li:not(#semSalas){background:#f0fbfc!important;border-radius:14px!important;border-left-color:#48cbd5!important}#listaSalas strong{color:var(--text-bright)!important}#listaSalas small,#semSalas{color:var(--text-muted)!important}#listaSalas button{background:#d9f5f5!important;color:#087e8b!important;border-radius:12px!important}.nav-tabs{background:#eaf8fa;border-radius:16px}.tab-item{font-size:12px;border-radius:12px}.tab-item.active{background:white;color:#087e8b;box-shadow:0 2px 8px #b8dce2}.chat-box{background:#fff;border-radius:18px;min-height:0}.chat-header{color:#087e8b;padding:14px;background:#f4fcfc}.chat-message{background:#f0f9fc;border-radius:12px;padding:9px}.chat-input-bar{background:#fff2f8;padding:10px}.chat-input{color:var(--text-bright);min-width:0}.btn-main-account{background:#d93680;color:white;border-radius:20px;padding:12px}.account-dialog{border-radius:24px;box-shadow:0 15px 70px #4e597b40}.account-dialog::backdrop{background:#26345470;backdrop-filter:blur(4px)}#botaoSalvarPerfil{background:#d93680;color:white}#botaoEntrarPerfil{background:#e0f6f7;color:#087e8b}#mensagemConta{color:#a91e61}
+@media(max-width:1100px){.app-layout{grid-template-columns:165px minmax(0,1fr) 240px}.video-viewport{min-height:340px}.hero-copy{width:70%}.hero-art{left:35%;opacity:.65}}
+@media(max-width:900px){body{height:auto;min-height:100dvh;overflow:auto;padding:10px}.app-layout{grid-template-columns:1fr;overflow:visible}.stage-area{grid-row:1}.sidebar-left{grid-row:2}.sidebar-right{grid-row:3;min-height:440px}.chat-messages{max-height:340px}.video-viewport{min-height:350px}.hero-copy{width:65%}.main-topbar{padding:12px}.hero-copy h1{font-size:clamp(25px,5vw,40px)}}
+@media(max-width:480px){.video-viewport{min-height:390px}.hero-copy{width:100%;padding-top:90px}.hero-art{inset:0 0 42% 20%;opacity:.55;mask-image:linear-gradient(to bottom,#000 40%,transparent)}.empty-stage-box{justify-content:flex-end;padding:18px}.hero-copy h1{font-size:28px}.hero-copy p{margin-bottom:8px}.volume-controls{font-size:11px}.brand{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.sidebar-right [hidden]{display:none!important}
+.painel-salas{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:18px}
+.painel-salas .chat-header{color:#087e8b;padding:14px;background:#f4fcfc}
+#listaSalas{list-style:none;margin:0;padding:12px;overflow-y:auto;flex:1}
+#listaSalas li{margin-bottom:10px}
+#listaSalas li#semSalas{padding:8px;color:var(--text-muted);font-style:italic}
+.nav-tabs[hidden],.chat-box[hidden],.painel-salas[hidden]{display:none!important}
