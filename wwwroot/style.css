@@ -781,3 +781,63 @@ button,input{font:inherit}button{transition:transform .18s,background .18s,box-s
 .emoji-picker{order:3}
 .chat-typing{order:4}
 .chat-status{order:5}
+
+
+/* Menções de participantes: menu acessível e destaque kawaii */
+.chat-input-bar { position: relative; }
+.chat-mention-menu[hidden], .chat-mention-count[hidden] { display: none !important; }
+.chat-mention-menu {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 8px;
+    right: 8px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 7px;
+    border: 1px solid #8cdee3;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px #385c7a35;
+}
+.chat-mention-option {
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #28516c;
+    padding: 7px 9px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+.chat-mention-option.active, .chat-mention-option:hover { background: #e1f7f8; }
+.chat-mention-avatar {
+    flex: none;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(130deg,#b4eeee,#ffd6eb);
+    font-size: 10px;
+    font-weight: 900;
+}
+.chat-message-mentioned { background: #fff0f8; border-color: #edb3d5; box-shadow: inset 3px 0 #dd4999; }
+.chat-mention-self { background: #ffd8ed; color: #a51c67; }
+.chat-mention-controls { display:flex; align-items:center; gap:5px; }
+.chat-mention-count {
+    border:0; background:#d93680; color:#fff; font-weight:900;
+    padding:3px 7px; border-radius:14px; cursor:pointer;
+}
+.chat-mention-sound { border:0; background:transparent; font-size:15px; cursor:pointer; padding:4px; }
+.participant-mention-button {
+    margin-left:auto; border:1px solid #b5e9e9; border-radius:10px; background:#e6f8fa;
+    color:#07818f; font-size:14px; font-weight:900; min-width:28px; height:28px; cursor:pointer;
+}
+.participant-mention-button:hover { background:#cff1f1; }
