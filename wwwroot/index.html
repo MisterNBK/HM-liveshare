@@ -112,12 +112,15 @@
             <p class="chat-empty">Nenhuma mensagem ainda.</p>
           </div>
           <div class="chat-input-bar">
-            <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;">+</button>
-            <input id="entradaChat" type="text" placeholder="Digite uma mensagem..." class="chat-input" maxlength="500" aria-label="Digite uma mensagem" />
-            <button style="background:none; border:none; color:var(--text-muted); font-size:10px; cursor:pointer;">GIF</button>
-            <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;">🙂</button>
+            <button id="botaoEmojiMiku" type="button" aria-label="Abrir emojis Miku" title="Emojis Miku" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">♫</button>
+            <input id="entradaChat" type="text" placeholder="Digite uma mensagem..." class="chat-input" maxlength="500" aria-label="Digite uma mensagem" autocomplete="off" />
+            <button id="botaoEmojiPadrao" type="button" aria-label="Inserir emoji" title="Inserir emoji" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">🙂</button>
             <button id="botaoEnviarChat" type="button" aria-label="Enviar mensagem" title="Enviar mensagem" style="background:none; border:none; color:var(--miku-teal); cursor:pointer;">➤</button>
           </div>
+          <div class="chat-reply-preview" id="previaRespostaChat" hidden></div>
+          <div class="emoji-picker" id="seletorEmojiMiku" hidden aria-label="Emojis Miku"></div>
+          <div class="chat-typing" id="indicadorDigitacao" aria-live="polite"></div>
+          <div class="chat-status" id="statusChat" role="status" aria-live="polite"></div>
         </div>
 
         <div class="right-footer">

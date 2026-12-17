@@ -15,6 +15,49 @@ namespace ServidorSinalizacao.Hubs
         public string IdConexaoAnfitriao { get; set; } = string.Empty;
         public ConcurrentDictionary<string, byte> Espectadores { get; set; } = new();
         public ConcurrentDictionary<string, string> Participantes { get; set; } = new();
+        public List<MensagemChat> MensagensChat { get; } = new();
+        public object BloqueioMensagensChat { get; } = new();
+    }
+
+    public sealed class MensagemChat
+    {
+        public string Id { get; init; } = string.Empty;
+        public string IdSala { get; init; } = string.Empty;
+        public string IdRemetente { get; init; } = string.Empty;
+        public string NomeRemetente { get; init; } = string.Empty;
+        public bool EhAnfitriao { get; init; }
+        public string Texto { get; init; } = string.Empty;
+        public DateTimeOffset EnviadaEm { get; init; }
+        public RespostaChat? Resposta { get; init; }
+    }
+
+    public sealed class RespostaChat
+    {
+        public string Id { get; init; } = string.Empty;
+        public string NomeRemetente { get; init; } = string.Empty;
+        public string Texto { get; init; } = string.Empty;
+    }
+
+    internal sealed class LimiteMensagensChat
+    {
+        private readonly object _bloqueio = new();
+        private readonly Queue<DateTimeOffset> _enviosRecentes = new();
+
+        public bool PermitirEnvio(DateTimeOffset agora)
+        {
+            lock (_bloqueio)
+            {
+                while (_enviosRecentes.Count > 0 && _enviosRecentes.Peek() <= agora.AddSeconds(-5))
+                    _enviosRecentes.Dequeue();
+
+                if (_enviosRecentes.Count >= 6 ||
+                    (_enviosRecentes.Count > 0 && agora - _enviosRecentes.Last() < TimeSpan.FromMilliseconds(500)))
+                    return false;
+
+                _enviosRecentes.Enqueue(agora);
+                return true;
+            }
+        }
     }
 
     public class SignalingHub : Hub
@@ -22,6 +65,7 @@ namespace ServidorSinalizacao.Hubs
 
         private static readonly ConcurrentDictionary<string, Sala> _salas = new();
         private static readonly ConcurrentDictionary<string, string> _salasPorConexao = new();
+        private static readonly ConcurrentDictionary<string, LimiteMensagensChat> _limitesMensagensChat = new();
 
         public async Task<string> CriarSala(string nomeSala, string nomeExibicao)
         {
@@ -92,6 +136,112 @@ namespace ServidorSinalizacao.Hubs
             }
         }
 
+        public async Task<bool> EnviarMensagemChat(string? texto, string? idResposta)
+        {
+            if (string.IsNullOrWhiteSpace(texto))
+                return false;
+
+            var textoNormalizado = texto.Trim();
+            if (textoNormalizado.Length > 500 ||
+                !_salasPorConexao.TryGetValue(Context.ConnectionId, out var idSala) ||
+                !_salas.TryGetValue(idSala, out var sala) ||
+                !sala.Participantes.TryGetValue(Context.ConnectionId, out var nomeRemetente))
+                return false;
+
+            var agora = DateTimeOffset.UtcNow;
+            var limite = _limitesMensagensChat.GetOrAdd(Context.ConnectionId, _ => new LimiteMensagensChat());
+            if (!limite.PermitirEnvio(agora))
+                return false;
+
+            RespostaChat? resposta = null;
+            MensagemChat mensagem;
+            lock (sala.BloqueioMensagensChat)
+            {
+                if (!string.IsNullOrEmpty(idResposta))
+                {
+                    var mensagemRespondida = sala.MensagensChat.FirstOrDefault(item => item.Id == idResposta);
+                    if (mensagemRespondida != null)
+                    {
+                        resposta = new RespostaChat
+                        {
+                            Id = mensagemRespondida.Id,
+                            NomeRemetente = mensagemRespondida.NomeRemetente,
+                            Texto = mensagemRespondida.Texto
+                        };
+                    }
+                }
+
+                mensagem = new MensagemChat
+                {
+                    Id = Guid.NewGuid().ToString("N"),
+                    IdSala = sala.Id,
+                    IdRemetente = Context.ConnectionId,
+                    NomeRemetente = nomeRemetente,
+                    EhAnfitriao = sala.IdConexaoAnfitriao == Context.ConnectionId,
+                    Texto = textoNormalizado,
+                    EnviadaEm = agora,
+                    Resposta = resposta
+                };
+                sala.MensagensChat.Add(mensagem);
+                if (sala.MensagensChat.Count > 100)
+                    sala.MensagensChat.RemoveAt(0);
+            }
+
+            await Clients.Group(sala.Id).SendAsync("NovaMensagemChat", mensagem);
+            return true;
+        }
+
+        public async Task ObterHistoricoChat()
+        {
+            if (!_salasPorConexao.TryGetValue(Context.ConnectionId, out var idSala) ||
+                !_salas.TryGetValue(idSala, out var sala) ||
+                !sala.Participantes.ContainsKey(Context.ConnectionId))
+                return;
+
+            MensagemChat[] historico;
+            lock (sala.BloqueioMensagensChat)
+                historico = sala.MensagensChat.ToArray();
+
+            await Clients.Caller.SendAsync("HistoricoChatRecebido", sala.Id, historico);
+        }
+
+        public async Task AtualizarDigitacao(bool estaDigitando)
+        {
+            if (!_salasPorConexao.TryGetValue(Context.ConnectionId, out var idSala) ||
+                !_salas.TryGetValue(idSala, out var sala) ||
+                !sala.Participantes.TryGetValue(Context.ConnectionId, out var nome))
+                return;
+
+            await Clients.OthersInGroup(sala.Id)
+                .SendAsync("UsuarioDigitando", sala.Id, Context.ConnectionId, nome, estaDigitando);
+        }
+
+        public async Task<bool> ExcluirMensagemChat(string idMensagem)
+        {
+            if (string.IsNullOrWhiteSpace(idMensagem) ||
+                !_salasPorConexao.TryGetValue(Context.ConnectionId, out var idSala) ||
+                !_salas.TryGetValue(idSala, out var sala) ||
+                sala.IdConexaoAnfitriao != Context.ConnectionId)
+                return false;
+
+            var removida = false;
+            lock (sala.BloqueioMensagensChat)
+            {
+                var indice = sala.MensagensChat.FindIndex(item => item.Id == idMensagem);
+                if (indice >= 0)
+                {
+                    sala.MensagensChat.RemoveAt(indice);
+                    removida = true;
+                }
+            }
+
+            if (!removida)
+                return false;
+
+            await Clients.Group(sala.Id).SendAsync("MensagemChatExcluida", sala.Id, idMensagem);
+            return true;
+        }
+
         public async Task EnviarSinal(string sinal, string idConexaoDestino)
         {
             if (string.IsNullOrEmpty(sinal) || string.IsNullOrEmpty(idConexaoDestino) ||
@@ -109,6 +259,7 @@ namespace ServidorSinalizacao.Hubs
 
         public override async Task OnDisconnectedAsync(Exception? exception)
         {
+            _limitesMensagensChat.TryRemove(Context.ConnectionId, out _);
             _salasPorConexao.TryRemove(Context.ConnectionId, out var idSala);
             _salas.TryGetValue(idSala ?? string.Empty, out var sala);
             var salaParaRemover = sala != null && sala.IdConexaoAnfitriao == Context.ConnectionId ? sala : null;
