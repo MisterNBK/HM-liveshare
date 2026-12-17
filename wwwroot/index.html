@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
     
     
   </head>
@@ -106,14 +106,18 @@
         <div class="chat-box" id="painelChat" hidden>
           <div class="chat-header">
             <span>♫ Chat da sala</span>
-            <span>🔔</span>
+            <div class="chat-mention-controls">
+              <button id="contadorMencoesChat" class="chat-mention-count" type="button" aria-label="Limpar contador de menções" hidden></button>
+              <button id="botaoSomMencoes" class="chat-mention-sound" type="button" aria-label="Alternar som das menções" aria-pressed="true">🔔</button>
+            </div>
           </div>
           <div class="chat-messages" id="mensagensChat">
             <p class="chat-empty">Nenhuma mensagem ainda.</p>
           </div>
           <div class="chat-input-bar">
             <button id="botaoEmojiMiku" type="button" aria-label="Abrir emojis Miku" title="Emojis Miku" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">♫</button>
-            <input id="entradaChat" type="text" placeholder="Digite uma mensagem..." class="chat-input" maxlength="500" aria-label="Digite uma mensagem" autocomplete="off" />
+            <div id="menuMencoesChat" class="chat-mention-menu" role="listbox" aria-label="Sugestões de menção" hidden></div>
+            <input id="entradaChat" role="combobox" aria-autocomplete="list" aria-controls="menuMencoesChat" aria-expanded="false" type="text" placeholder="Digite uma mensagem..." class="chat-input" maxlength="500" aria-label="Digite uma mensagem" autocomplete="off" />
             <button id="botaoEmojiPadrao" type="button" aria-label="Inserir emoji" title="Inserir emoji" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">🙂</button>
             <button id="botaoEnviarChat" type="button" aria-label="Enviar mensagem" title="Enviar mensagem" style="background:none; border:none; color:var(--miku-teal); cursor:pointer;">➤</button>
           </div>

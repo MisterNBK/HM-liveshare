@@ -105,8 +105,19 @@ function renderizarParticipantes(participantes = participantesAtuais) {
 
         info.append(nome, sub);
         bloco.append(avatar, info);
+        if (idSalaAtual && !ehLocal) {
+            const mencionar = document.createElement('button');
+            mencionar.type = 'button';
+            mencionar.className = 'participant-mention-button';
+            mencionar.textContent = '@';
+            mencionar.title = `Mencionar ${participante.nome}`;
+            mencionar.setAttribute('aria-label', `Mencionar ${participante.nome}`);
+            mencionar.addEventListener('click', () => inserirMencaoParticipante(participante));
+            bloco.append(mencionar);
+        }
         listaParticipantes.append(bloco);
     }
+    if (typeof atualizarSugestoesMencao === 'function') atualizarSugestoesMencao();
 }
 
 function adicionarSalaNaTela(sala) {
